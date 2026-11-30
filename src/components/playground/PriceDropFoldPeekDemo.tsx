@@ -12,8 +12,8 @@ import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 import { SAMPLE_PRODUCTS } from "@/lib/sample-products";
 
 /**
- * Playground home-style phone — Price Drop under category rail.
- * Uses crown-blend only (playground). Live /home stays blend.
+ * Home-style phone — mirrors live /home Price Drop under category rail
+ * (crown-blend). Has/No toggle for compare.
  */
 export function PriceDropFoldPeekDemo() {
   const [hasPriceDrop, setHasPriceDrop] = useState(true);
@@ -72,8 +72,8 @@ export function PriceDropFoldPeekDemo() {
       </div>
 
       <p className="px-1 text-[12px] leading-5 text-muted">
-        Home-style: rail → Price Drop (crown-blend, playground only) → All →
-        admin → Eggs/Dairy. Live /home still uses Blend.
+        Home-style: rail → Price Drop (crown-blend, same as live /home) → All →
+        admin → Eggs/Dairy.
       </p>
 
       <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[1.75rem] bg-paper shadow-[0_16px_40px_rgba(0,0,0,0.12)] ring-1 ring-black/10">

@@ -396,12 +396,11 @@ import { HomeCategoryProvider } from "@/components/home/HomeCategoryContext";
     `import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 
-// Live /home: productOverlap="blend"
-// Playground labs: productOverlap="crown-blend"
+// Live /home + fold-peek: productOverlap="crown-blend"
 <OfferDhamakaCard
   shelf={SAMPLE_OFFER_DHAMAKA}
   href="/deals"
-  productOverlap="blend"
+  productOverlap="crown-blend"
 />
 `,
     [

@@ -6,8 +6,7 @@ import { offerDhamakaSeeAllLabel } from "@/lib/offer-dhamaka";
 import Link from "next/link";
 
 /**
- * Playground card-only lab — crown-blend only.
- * Live /home uses blend. Home-style context: /playground/price-drop-fold-peek.
+ * Card-only lab — crown-blend (same as live /home + fold-peek).
  */
 export function PriceDropCardDemo() {
   const seeAll = offerDhamakaSeeAllLabel(12);
@@ -15,8 +14,7 @@ export function PriceDropCardDemo() {
   return (
     <div className="space-y-3">
       <p className="px-1 text-[12px] leading-5 text-muted">
-        Crown+Blend (playground only) — long soft purple dissolve behind the
-        product rail (no hard cut line).{" "}
+        Crown+Blend — soft purple dissolve (wired live on /home).{" "}
         <Link
           href="/playground/price-drop-fold-peek"
           className="font-semibold text-forest underline-offset-2 hover:underline"
@@ -32,7 +30,7 @@ export function PriceDropCardDemo() {
           href="/playground/price-drop-page"
         />
         <p className="px-5 pb-6 text-center text-[12px] leading-5 text-muted">
-          Card-only. CTA = “{seeAll}”. Live /home still Blend.
+          Card-only. CTA = “{seeAll}”. Same overlap as live /home.
         </p>
         <WeightCustomizer />
       </div>

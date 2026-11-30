@@ -18,7 +18,7 @@ import { PRODUCT_CAROUSEL_SLOT } from "@/lib/product-card-layout";
 
 const RAIL_PEEK = 8;
 
-/** Live = `blend`. Playground R&D = `crown-blend`. `cut` = old compare. */
+/** Live + fold-peek = `crown-blend`. `blend` / `cut` kept for compare. */
 export type PriceDropProductOverlap = "cut" | "blend" | "crown-blend";
 
 type OfferDhamakaCardProps = {
@@ -28,9 +28,8 @@ type OfferDhamakaCardProps = {
   href?: string;
   priority?: boolean;
   /**
-   * `blend` = live /home default.
-   * `crown-blend` = playground only — lighter pull + soft purple fade.
-   * `cut` = older hard card tops (playground compare).
+   * `crown-blend` = live /home + fold-peek (soft purple dissolve, no hard cut).
+   * `blend` / `cut` = older looks (playground compare if needed).
    */
   productOverlap?: PriceDropProductOverlap;
 };
@@ -38,15 +37,15 @@ type OfferDhamakaCardProps = {
 /**
  * Price Drop home promo (art asset: offer-dhamaka.jpg).
  *
- * Live: HomePullContent under CategoryRail (`blend`).
- * Playground labs use `crown-blend`. See all → /deals.
+ * Live: HomePullContent under CategoryRail with `crown-blend`.
+ * See all → /deals.
  */
 export function OfferDhamakaCard({
   className,
   shelf = SAMPLE_OFFER_DHAMAKA,
   href = OFFER_DHAMAKA_DEFAULT_HREF,
   priority = false,
-  productOverlap = "blend",
+  productOverlap = "crown-blend",
 }: OfferDhamakaCardProps) {
   if (!shelf || shelf.products.length === 0) return null;
 

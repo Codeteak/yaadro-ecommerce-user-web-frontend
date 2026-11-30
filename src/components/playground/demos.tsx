@@ -910,7 +910,7 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
   "price-drop-card": () => (
     <DemoFrame
       surface="bare"
-      note="Price Drop card — crown-blend only (playground). Live /home uses Blend. See all → /playground/price-drop-page. Home-style: /playground/price-drop-fold-peek."
+      note="Price Drop card — crown-blend (wired live /home). See all → /playground/price-drop-page. Home-style: /playground/price-drop-fold-peek."
     >
       <PriceDropCardDemo />
     </DemoFrame>
@@ -920,7 +920,7 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
   "price-drop-fold-peek": () => (
     <DemoFrame
       surface="bare"
-      note="Home-style: rail → Price Drop (crown-blend, playground only) → All → admin → Eggs/Dairy. Has/No toggle. Live /home still Blend."
+      note="Home-style mirrors live /home: rail → Price Drop (crown-blend) → All → admin → Eggs/Dairy. Has/No toggle."
     >
       <PriceDropFoldPeekDemo />
     </DemoFrame>

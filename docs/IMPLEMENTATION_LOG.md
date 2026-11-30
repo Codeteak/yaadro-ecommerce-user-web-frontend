@@ -1,5 +1,9 @@
 # Implementation Log
 
+## 2026-11-30 — Crown-blend Price Drop on live /home
+
+`HomePullContent` uses `productOverlap="crown-blend"` (same as `/playground/price-drop-fold-peek`) — soft purple dissolve, no hard cut. Default on `OfferDhamakaCard` is `crown-blend`.
+
 ## 2026-11-30 — Crown-blend soft purple dissolve (playground)
 
 `crown-blend` footer uses a multi-stop transparent→purple gradient (inline) plus a longer art-bottom fade so product cards don’t sit on a hard purple cut. Live `blend` unchanged.

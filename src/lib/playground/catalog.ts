@@ -259,8 +259,8 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Playground uses crown-blend; live /home uses Blend under category rail.",
-    wiresTo: "/home (under rail, blend) → /deals · lab crown-blend",
+      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Live under category rail with crown-blend (soft purple dissolve).",
+    wiresTo: "/home (under rail, crown-blend) → /deals",
   },
   {
     slug: "price-drop-fold-peek",
@@ -268,8 +268,8 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Home-style phone: rail → Price Drop (crown-blend) → All → admin → category rails. Playground only; live pin uses Blend.",
-    wiresTo: "/home (PRICE DROP under rail, blend) → /deals",
+      "Home-style phone: rail → Price Drop (crown-blend) → All → admin → category rails. Same as live /home.",
+    wiresTo: "/home (PRICE DROP under rail, crown-blend) → /deals",
   },
   {
     slug: "price-drop-page",
