@@ -21,13 +21,17 @@ const RAIL_PEEK = 8;
 type OfferDhamakaCardProps = {
   className?: string;
   shelf?: OfferDhamakaShelf | null;
-  /** Defaults to playground See-all page. */
+  /** Defaults to live `/deals` See-all. */
   href?: string;
   priority?: boolean;
 };
 
 /**
- * Offer Dhamaka promo — playground only until buy-X-get-Y / deals API exists.
+ * Price Drop home promo (art asset: offer-dhamaka.jpg).
+ *
+ * Live: HomeAdminShelves when shop_home_sections title matches “Price Drop”,
+ * in that section’s admin sort_order. See all → /deals.
+ * Offer Dhamaka (buy-X-get-Y) is a different section — not this card.
  *
  * One purple card: creative (Special Offers / Price Drop stay in the art —
  * no HTML header), then a product band that overlaps the art and sticks as a

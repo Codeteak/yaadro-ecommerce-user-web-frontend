@@ -5,8 +5,9 @@ import { WeightCustomizer } from "@/components/cart/WeightCustomizer";
 import { offerDhamakaSeeAllLabel } from "@/lib/offer-dhamaka";
 
 /**
- * Playground lab for Offer Dhamaka (not on live /home).
- * Buy-X-get-Y / deals needs a dedicated backend section API before ecom wire.
+ * Playground lab for the Price Drop art card (asset: offer-dhamaka.jpg).
+ * Live: HomeAdminShelves when title matches “Price Drop”, See all → /deals.
+ * Offer Dhamaka (buy-X-get-Y) is a different section — not this card.
  */
 export function OfferDhamakaDemo() {
   const seeAll = offerDhamakaSeeAllLabel(12);
@@ -18,9 +19,9 @@ export function OfferDhamakaDemo() {
         href="/playground/offer-dhamaka-page"
       />
       <p className="px-5 pb-6 text-center text-[12px] leading-5 text-muted">
-        Playground only — not wired to shop_home_sections. Sticky product
-        footer; CTA = “{seeAll}” → playground See-all. Live wire waits on a
-        dedicated deals / buy-X-get-Y API.
+        Live /home: section titled “PRICE DROP” (admin sort_order) → this
+        card; CTA = “{seeAll}” → /deals. This lab links to the playground
+        See-all. Not Offer Dhamaka / buy-X-get-Y.
       </p>
       <WeightCustomizer />
     </div>

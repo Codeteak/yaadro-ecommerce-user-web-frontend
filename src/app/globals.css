@@ -16,6 +16,15 @@
   --foreground: var(--ink);
 }
 
+/**
+ * Playground festive theme lab — scoped token remap + inherited text color.
+ * Live ecom never sets this class; see `/playground/festive-themes`.
+ */
+.festive-theme-scope {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);

@@ -2,16 +2,23 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   isOfferDhamakaSectionTitle,
+  isPriceDropSectionTitle,
   offerDhamakaCountLabel,
   offerDhamakaSeeAllLabel,
 } from "./offer-dhamaka-title.ts";
 
-test("isOfferDhamakaSectionTitle matches price-drop / special offers titles", () => {
-  assert.equal(isOfferDhamakaSectionTitle("Special Offers"), true);
-  assert.equal(isOfferDhamakaSectionTitle("Price Drop"), true);
-  assert.equal(isOfferDhamakaSectionTitle("Weekend dhamaka"), true);
-  assert.equal(isOfferDhamakaSectionTitle("Daily Dairy"), false);
-  assert.equal(isOfferDhamakaSectionTitle("Festive"), false);
+test("isPriceDropSectionTitle matches Price Drop only (not dhamaka / special offers)", () => {
+  assert.equal(isPriceDropSectionTitle("PRICE DROP"), true);
+  assert.equal(isPriceDropSectionTitle("Price Drop"), true);
+  assert.equal(isPriceDropSectionTitle("Weekend price drop deals"), true);
+  assert.equal(isPriceDropSectionTitle("Special Offers"), false);
+  assert.equal(isPriceDropSectionTitle("Weekend dhamaka"), false);
+  assert.equal(isPriceDropSectionTitle("Offer Dhamaka"), false);
+  assert.equal(isPriceDropSectionTitle("Daily Dairy"), false);
+  assert.equal(isPriceDropSectionTitle("Festive"), false);
+  // Alias kept for older imports
+  assert.equal(isOfferDhamakaSectionTitle("PRICE DROP"), true);
+  assert.equal(isOfferDhamakaSectionTitle("Offer Dhamaka"), false);
 });
 
 test("offerDhamakaSeeAllLabel caps at 10+", () => {

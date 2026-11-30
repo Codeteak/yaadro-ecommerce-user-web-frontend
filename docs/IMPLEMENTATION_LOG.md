@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-11-30 — Price Drop card wired to home (not Offer Dhamaka)
+
+Purple art card (`OfferDhamakaCard` / `offer-dhamaka.jpg`) mounts from `shop_home_sections` only when the title matches **Price Drop**. Keeps that section’s admin `sort_order` via `HomeAdminShelves`. See all → `/deals` (`listHomeShelves` + `pickPriceDropShelf`). Title matcher no longer matches `dhamaka` / “special offers” — Offer Dhamaka (buy-X-get-Y) stays a separate future section. Home prefetches `/deals`. Playground catalog/demos/usage updated (slug still `offer-dhamaka`).
+
+## 2026-11-28 — Festive themes lab (playground R&D)
+
+`/playground/festive-themes`: sticky theme chips + color token packs only (snow/particle animations removed). Tabs for Home / Categories / Wishlist / Profile. Home hero matches live ecom. Not wired to live ecom.
+
 ## 2026-11-28 — BottomNav full active labels
 
 Equal `flex-1` slots were clipping “Categories” even after raising max-width. Inactive tabs are now fixed icon size; the active tab grows to its natural width so Home/Categories/Wishlist/Profile show in full. Shell keeps `overflow-x-clip`. Playground `bottom-nav` note updated.

@@ -399,7 +399,7 @@ export function FestivePageSkeleton({ className }: { className?: string }) {
   );
 }
 
-/** Offer Dhamaka /deals Suspense fallback — purple wash + header + grid bones. */
+/** Price Drop /deals Suspense fallback — purple wash + header + grid bones. */
 export function DealsPageSkeleton({ className }: { className?: string }) {
   return (
     <div

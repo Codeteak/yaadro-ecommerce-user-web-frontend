@@ -3,23 +3,33 @@ import { Suspense } from "react";
 import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
 import { OfflineStatusBanner } from "@/components/storefront/OfflineStatusBanner";
 import { DealsPageSkeleton } from "@/components/ui/skeletons";
+import { listHomeShelves } from "@/lib/api/storefront";
+import { pickPriceDropShelf } from "@/lib/offer-dhamaka";
+import { getRequestShopId } from "@/lib/request-shop";
 
 export const metadata: Metadata = {
-  title: "Special offers",
+  title: "Price drop",
   description: "Price drop deals from this shop.",
 };
 
 /**
- * Stub See-all route for Offer Dhamaka.
- * Not wired to shop_home_sections — buy-X-get-Y / deals needs a dedicated
- * backend section API. UI lives in playground until then; this page stays
- * empty so live ecom does not invent a shelf from title keywords.
+ * Price Drop See-all — same pattern as /dairy and /festive.
+ * Picks shop_home_sections titled “Price Drop” (not Offer Dhamaka).
  */
 async function DealsBody() {
+  const shopId = await getRequestShopId();
+  let shelves: Awaited<ReturnType<typeof listHomeShelves>> = [];
+  try {
+    shelves = await listHomeShelves(shopId);
+  } catch {
+    shelves = [];
+  }
+  const shelf = pickPriceDropShelf(shelves);
+
   return (
     <>
       <OfflineStatusBanner className="relative z-20" />
-      <OfferDhamakaPageContent shelf={null} backHref="/home" />
+      <OfferDhamakaPageContent shelf={shelf} backHref="/home" />
     </>
   );
 }

@@ -1,9 +1,20 @@
-/** Title keywords that mark a home shelf as Offer Dhamaka (case-insensitive). */
-const OFFER_DHAMAKA_TITLE_RE =
-  /\b(dhamaka|price\s*drop|special\s*offers?|special\s*deals?)\b/i;
+/**
+ * Title keywords for the Price Drop home art card (case-insensitive).
+ * Matches admin sections like “PRICE DROP” / “Price Drop”.
+ *
+ * Offer Dhamaka (buy-X-get-Y) is a different section — do not match “dhamaka”
+ * here. Art file/path still uses offer-dhamaka.jpg.
+ */
+const PRICE_DROP_TITLE_RE = /\bprice\s*drop\b/i;
 
+/** Live home + /deals: Price Drop shelf only. */
+export function isPriceDropSectionTitle(title: string): boolean {
+  return PRICE_DROP_TITLE_RE.test(title.trim());
+}
+
+/** @deprecated Prefer isPriceDropSectionTitle — same matcher. */
 export function isOfferDhamakaSectionTitle(title: string): boolean {
-  return OFFER_DHAMAKA_TITLE_RE.test(title.trim());
+  return isPriceDropSectionTitle(title);
 }
 
 /**

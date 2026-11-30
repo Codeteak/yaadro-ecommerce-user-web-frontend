@@ -65,7 +65,7 @@ export function HomeSectionSortDemo() {
   return (
     <DemoFrame
       surface="bare"
-      note="Wired /home: pills → All (tap rail) → admin sort_order → fruits/veggies → category rails last. Daily Diary = art card. Flip legacy only to compare the old buried order."
+      note="Wired /home: pills → All → admin sort_order (PRICE DROP art card, Daily Diary art, …) → produce → category rails last. Flip legacy only to compare the old buried order."
     >
       <div className="space-y-3 bg-paper px-4 pt-4 pb-6">
         <div className="flex flex-wrap gap-2">

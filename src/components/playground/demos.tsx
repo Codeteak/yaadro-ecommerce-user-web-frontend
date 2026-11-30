@@ -59,6 +59,7 @@ import { OfflineBannerOptionsDemo } from "@/components/playground/OfflineBannerO
 import { TomatoLoaderDemo } from "@/components/playground/TomatoLoaderDemo";
 import { OfferDhamakaDemo } from "@/components/playground/OfferDhamakaDemo";
 import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
+import { FestiveThemeLabDemo } from "@/components/playground/FestiveThemeLabDemo";
 import { OfflineStatusBanner } from "@/components/storefront/OfflineStatusBanner";
 import { SAMPLE_FESTIVE_SHELF } from "@/lib/festive-offers";
 import { CategoryBrowseSections } from "@/components/home/CategoryBrowseSections";
@@ -908,7 +909,7 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
   "offer-dhamaka": () => (
     <DemoFrame
       surface="bare"
-      note="Playground only — not on live /home (buy-X-get-Y / deals needs its own API). Sticky product footer; CTA “See all 10+ deals” → /playground/offer-dhamaka-page."
+      note="Price Drop card (not Offer Dhamaka). Live /home when title = PRICE DROP, keeps admin sort_order. Sticky footer; lab CTA → playground See-all; ecom → /deals."
     >
       <OfferDhamakaDemo />
     </DemoFrame>
@@ -916,12 +917,20 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
   "offer-dhamaka-page": () => (
     <DemoFrame
       surface="bare"
-      note="See-all full page (sample). Playground only until deals API; live /deals is an empty stub (not shop_home_sections)."
+      note="Price Drop See-all (sample). Live /deals = listHomeShelves + pickPriceDropShelf. Sticky purple header + grid."
     >
       <div className="relative max-h-[85vh] overflow-y-auto overscroll-contain rounded-2xl ring-1 ring-black/5">
         <OfferDhamakaPageContent backHref="/playground/offer-dhamaka" />
         <WeightCustomizer />
       </div>
+    </DemoFrame>
+  ),
+  "festive-themes": () => (
+    <DemoFrame
+      surface="bare"
+      note="Playground R&D: thin sticky chips + color token packs only (no snow/particle animations). Live-like home + pin sheet."
+    >
+      <FestiveThemeLabDemo />
     </DemoFrame>
   ),
   "product-section": () => {

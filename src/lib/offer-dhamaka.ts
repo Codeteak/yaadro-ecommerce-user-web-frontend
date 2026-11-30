@@ -1,16 +1,21 @@
 import { SAMPLE_PRODUCTS, type SampleProduct } from "@/lib/sample-products";
-import { isOfferDhamakaSectionTitle } from "@/lib/offer-dhamaka-title";
+import {
+  isPriceDropSectionTitle,
+} from "@/lib/offer-dhamaka-title";
 
 export {
   isOfferDhamakaSectionTitle,
+  isPriceDropSectionTitle,
   offerDhamakaCountLabel,
   offerDhamakaSeeAllLabel,
 } from "@/lib/offer-dhamaka-title";
 
 /**
- * Offer Dhamaka home promo card — playground only for now.
- * Not wired to shop_home_sections (that path is dairy/festive/plain shelves).
- * Buy-X-get-Y / deals will use a dedicated backend section + API later.
+ * Price Drop home promo card (purple art + sticky product footer).
+ *
+ * Live /home + /deals pick a shop_home_sections row by “Price Drop” title
+ * and keep that section’s admin sort_order. Offer Dhamaka (buy-X-get-Y) is a
+ * separate concept — not matched here.
  *
  * Art is 682×1024 and already includes “Special Offers” + “Price Drop”.
  * Do not overlay an admin/HTML title header — copy lives in the creative.
@@ -28,8 +33,8 @@ export const OFFER_DHAMAKA_ART_H = 1024;
  */
 export const OFFER_DHAMAKA_CARD_ART_H = 760;
 
-/** Playground See-all until a dedicated deals API is wired. */
-export const OFFER_DHAMAKA_DEFAULT_HREF = "/playground/offer-dhamaka-page";
+/** Live See-all route for Price Drop. */
+export const OFFER_DHAMAKA_DEFAULT_HREF = "/deals";
 
 /** 2-col peek inside the card (same as festive). */
 export const OFFER_DHAMAKA_PEEK = 4;
@@ -40,10 +45,10 @@ export type OfferDhamakaShelf = {
   products: SampleProduct[];
 };
 
-/** Sample price-drop shelf for playground. */
+/** Sample Price Drop shelf for playground. */
 export const SAMPLE_OFFER_DHAMAKA: OfferDhamakaShelf = {
-  id: "playground-offer-dhamaka",
-  title: "Special offers",
+  id: "playground-price-drop",
+  title: "PRICE DROP",
   products: SAMPLE_PRODUCTS.filter((p) =>
     ["Fruits", "Vegetables", "Snacks", "Dairy"].includes(p.category),
   )
@@ -51,13 +56,21 @@ export const SAMPLE_OFFER_DHAMAKA: OfferDhamakaShelf = {
     .slice(0, 12),
 };
 
-export function pickOfferDhamakaShelf(
+/** Pick the Price Drop shelf (first title match with products). */
+export function pickPriceDropShelf(
   shelves: OfferDhamakaShelf[] | undefined | null,
 ): OfferDhamakaShelf | null {
   if (!shelves?.length) return null;
   const match = shelves.find(
     (shelf) =>
-      isOfferDhamakaSectionTitle(shelf.title) && shelf.products.length > 0,
+      isPriceDropSectionTitle(shelf.title) && shelf.products.length > 0,
   );
   return match ?? null;
+}
+
+/** @deprecated Prefer pickPriceDropShelf — same picker. */
+export function pickOfferDhamakaShelf(
+  shelves: OfferDhamakaShelf[] | undefined | null,
+): OfferDhamakaShelf | null {
+  return pickPriceDropShelf(shelves);
 }

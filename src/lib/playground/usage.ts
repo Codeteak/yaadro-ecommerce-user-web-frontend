@@ -199,6 +199,26 @@ import { ProfileScreen } from "@/components/profile/ProfileScreen";
       "MULTI_PHONE_LAYOUT_PLAN.md",
     ],
   ),
+  "festive-themes": U(
+    `import { FestiveThemeLabDemo } from "@/components/playground/FestiveThemeLabDemo";
+import { festiveThemeStyle } from "@/lib/festive-themes";
+
+// Playground only — Home hero = live rings + SVG curve + awning mascot
+// Deliver-to opens real AddressBookSheet (pin → map/details), same as /home
+// Tabs: Home / Categories / Wishlist / Profile (guest|signed-in)
+<FestiveThemeLabDemo />
+`,
+    [
+      "src/components/playground/FestiveThemeLabDemo.tsx",
+      "src/lib/festive-themes.ts",
+      "src/components/home/HomeTopBar.tsx",
+      "src/components/home/HomePullContent.tsx",
+      "src/components/categories/CategoriesHub.tsx",
+      "src/components/wishlist/WishlistPageContent.tsx",
+      "src/components/profile/ProfileScreen.tsx",
+      "src/app/globals.css",
+    ],
+  ),
   "home-search-categories": U(
     `// Home search → categories hub with focus=search
 import { HomeSearchBar } from "@/components/home/HomeSearchBar";
@@ -376,12 +396,13 @@ import { HomeCategoryProvider } from "@/components/home/HomeCategoryContext";
     `import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 
-// Playground only — not HomeAdminShelves / shop_home_sections
-// Wire later via dedicated buy-X-get-Y / deals section API
-<OfferDhamakaCard shelf={SAMPLE_OFFER_DHAMAKA} href="/playground/offer-dhamaka-page" />
+// Live /home: isPriceDropSectionTitle → OfferDhamakaCard (admin sort_order)
+// See all → /deals. Not Offer Dhamaka / buy-X-get-Y.
+<OfferDhamakaCard shelf={SAMPLE_OFFER_DHAMAKA} href="/deals" />
 `,
     [
       "src/components/home/OfferDhamakaCard.tsx",
+      "src/components/home/HomeAdminShelves.tsx",
       "src/lib/offer-dhamaka.ts",
       "src/components/playground/OfferDhamakaDemo.tsx",
       "public/home/offer-dhamaka.jpg",
@@ -391,10 +412,11 @@ import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
     `import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 
-// Playground See-all. Live /deals is an empty stub until deals API exists.
-<OfferDhamakaPageContent shelf={SAMPLE_OFFER_DHAMAKA} backHref="/playground/offer-dhamaka" />`,
+// Live /deals: listHomeShelves + pickPriceDropShelf
+<OfferDhamakaPageContent shelf={SAMPLE_OFFER_DHAMAKA} backHref="/home" />`,
     [
       "src/components/home/OfferDhamakaPageContent.tsx",
+      "src/app/(storefront)/deals/page.tsx",
       "src/lib/offer-dhamaka.ts",
       "src/components/storefront/StorefrontChrome.tsx",
       "public/home/offer-dhamaka.jpg",

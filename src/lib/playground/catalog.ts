@@ -135,6 +135,15 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     wiresTo: "/profile scrollport, ProductCard max-[390px]",
   },
   {
+    slug: "festive-themes",
+    title: "Festive themes lab",
+    status: "built",
+    group: "Experiments",
+    description:
+      "R&D: sticky theme chips + color token packs (no particle animations); tabs Home / Categories / Wishlist / Profile. Playground only.",
+    wiresTo: "Playground only (future admin theme_id + date window)",
+  },
+  {
     slug: "home-search-categories",
     title: "Home search → categories",
     status: "built",
@@ -246,21 +255,21 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "offer-dhamaka",
-    title: "Offer Dhamaka card",
+    title: "Price Drop card",
     status: "built",
     group: "Home",
     description:
-      "Special Offers art + sticky product footer + “See all 10+ deals”. Playground only — awaits buy-X-get-Y / deals API.",
-    wiresTo: "Playground only (future deals section API → /home)",
+      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Live when shop_home_sections title matches PRICE DROP (admin sort_order). Not Offer Dhamaka / buy-X-get-Y.",
+    wiresTo: "/home (PRICE DROP) → See all → /deals",
   },
   {
     slug: "offer-dhamaka-page",
-    title: "Offer Dhamaka page",
+    title: "Price Drop page",
     status: "built",
     group: "Home",
     description:
-      "Solid sticky purple header + deal count + ProductCard grid. Playground See-all; live /deals is an empty stub.",
-    wiresTo: "/playground/offer-dhamaka-page",
+      "Solid sticky purple header + deal count + ProductCard grid. Live /deals picks Price Drop shelf.",
+    wiresTo: "/deals (nav hidden, no footer band)",
   },
   {
     slug: "product-section",
@@ -376,7 +385,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Wired /home: pills → All → admin sort_order → produce → category rails last. Daily Diary art card. Empty/off sections stay hidden.",
+      "Wired /home: pills → All → admin sort_order (PRICE DROP + Daily Diary art cards) → produce → category rails last. Empty/off sections stay hidden.",
     wiresTo: "/home",
   },
   {

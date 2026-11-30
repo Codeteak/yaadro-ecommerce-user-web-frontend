@@ -12,9 +12,9 @@ import {
 } from "@/lib/offer-dhamaka";
 
 /**
- * Offer Dhamaka See-all — purple art pinned as page background.
- * Used on `/deals` + playground. No extra marketing header text over the
- * creative on the home card; this page uses a normal PageHeader title.
+ * Price Drop See-all — purple art pinned as page background.
+ * Used on `/deals` + playground. Home card keeps titles in the creative;
+ * this page uses a normal PageHeader from the shelf title.
  */
 export function OfferDhamakaPageContent({
   shelf = SAMPLE_OFFER_DHAMAKA,
@@ -25,7 +25,7 @@ export function OfferDhamakaPageContent({
   backHref?: string;
   className?: string;
 }) {
-  const title = shelf?.title?.trim() || "Special offers";
+  const title = shelf?.title?.trim() || "Price drop";
   const products = shelf?.products ?? [];
   const count = products.length;
 
