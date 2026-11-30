@@ -15,7 +15,8 @@ export function PriceDropCardDemo() {
   return (
     <div className="space-y-3">
       <p className="px-1 text-[12px] leading-5 text-muted">
-        Crown+Blend (playground only) — lighter purple fade, soft product join.{" "}
+        Crown+Blend (playground only) — long soft purple dissolve behind the
+        product rail (no hard cut line).{" "}
         <Link
           href="/playground/price-drop-fold-peek"
           className="font-semibold text-forest underline-offset-2 hover:underline"

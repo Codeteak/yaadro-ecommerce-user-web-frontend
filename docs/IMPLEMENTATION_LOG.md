@@ -1,5 +1,9 @@
 # Implementation Log
 
+## 2026-11-30 — Crown-blend soft purple dissolve (playground)
+
+`crown-blend` footer uses a multi-stop transparent→purple gradient (inline) plus a longer art-bottom fade so product cards don’t sit on a hard purple cut. Live `blend` unchanged.
+
 ## 2026-11-30 — Playground crown-blend only (drop titles/crown)
 
 Removed `titles` / `crown` / `purpleFade`. Playground labs use only `crown-blend` (lighter pull + reduced art fade). Live `/home` stays `blend`.

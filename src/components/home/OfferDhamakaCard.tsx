@@ -57,12 +57,18 @@ export function OfferDhamakaCard({
     productOverlap === "blend" || productOverlap === "crown-blend";
   const crownBlend = productOverlap === "crown-blend";
 
+  /** Playground crown-blend: long soft dissolve — no hard purple bar behind cards. */
+  const crownBlendFooterStyle = crownBlend
+    ? {
+        backgroundImage:
+          "linear-gradient(to bottom, rgba(123,47,208,0) 0%, rgba(123,47,208,0) 18%, rgba(123,47,208,0.22) 38%, rgba(123,47,208,0.55) 58%, #7b2fd0 78%, #6a24b8 100%)",
+      }
+    : undefined;
+
   const footerOverlap = crownBlend
     ? cn(
-        // Playground: lighter pull so Special Offers / Price Drop read clearer.
-        "-mt-10 sm:-mt-12",
-        "bg-gradient-to-b from-transparent from-0% via-[#7b2fd0]/35 via-[28%] to-[#6a24b8] to-100%",
-        "px-3.5 pt-6 pb-5 sm:px-4 sm:pt-7 sm:pb-6",
+        "-mt-14 sm:-mt-16",
+        "px-3.5 pt-10 pb-5 sm:px-4 sm:pt-12 sm:pb-6",
       )
     : productOverlap === "blend"
       ? cn(
@@ -98,13 +104,17 @@ export function OfferDhamakaCard({
             className={cn(
               "object-cover object-top",
               crownBlend &&
-                "[mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)]",
+                "[mask-image:linear-gradient(to_bottom,black_0%,black_62%,rgba(0,0,0,0.45)_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_62%,rgba(0,0,0,0.45)_82%,transparent_100%)]",
             )}
           />
           {crownBlend ? (
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-b from-transparent from-0% via-[#7b2fd0]/30 via-[55%] to-[#7b2fd0] to-100%"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to bottom, rgba(123,47,208,0) 0%, rgba(123,47,208,0.25) 45%, #7b2fd0 100%)",
+              }}
             />
           ) : null}
         </div>
@@ -115,6 +125,7 @@ export function OfferDhamakaCard({
             footerOverlap,
             "bottom-[calc(var(--storefront-nav-clearance,5.5rem)+env(safe-area-inset-bottom,0px))]",
           )}
+          style={crownBlendFooterStyle}
         >
           <div className="flex gap-3 overflow-x-auto overscroll-x-contain px-0.5 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {products.map((product, index) => (
@@ -124,7 +135,7 @@ export function OfferDhamakaCard({
                   PRODUCT_CAROUSEL_SLOT,
                   "shrink-0 rounded-[1.25rem]",
                   softFloat
-                    ? "shadow-[0_18px_40px_rgba(40,10,70,0.45)] ring-1 ring-white/25"
+                    ? "shadow-[0_18px_40px_rgba(40,10,70,0.45)] ring-1 ring-white/20"
                     : "shadow-[0_12px_28px_rgba(0,0,0,0.28)]",
                 )}
               >
