@@ -29,8 +29,8 @@ type OfferDhamakaCardProps = {
 /**
  * Price Drop home promo (art asset: offer-dhamaka.jpg).
  *
- * Live: HomeAdminShelves when shop_home_sections title matches “Price Drop”,
- * in that section’s admin sort_order. See all → /deals.
+ * Live: HomePullContent under CategoryRail when a Price Drop shelf exists.
+ * See all → /deals. Not rendered again in HomeAdminShelves.
  * Offer Dhamaka (buy-X-get-Y) is a different section — not this card.
  *
  * One purple card: creative (Special Offers / Price Drop stay in the art —

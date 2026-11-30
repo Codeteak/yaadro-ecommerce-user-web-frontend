@@ -13,8 +13,9 @@ export {
 /**
  * Price Drop home promo card (purple art + sticky product footer).
  *
- * Live /home + /deals pick a shop_home_sections row by “Price Drop” title
- * and keep that section’s admin sort_order. Offer Dhamaka (buy-X-get-Y) is a
+ * Live /home: pinned under CategoryRail when a shop_home_sections title
+ * matches “Price Drop” (HomePullContent); skipped in HomeAdminShelves so it
+ * is not duplicated. See all → /deals. Offer Dhamaka (buy-X-get-Y) is a
  * separate concept — not matched here.
  *
  * Art is 682×1024 and already includes “Special Offers” + “Price Drop”.

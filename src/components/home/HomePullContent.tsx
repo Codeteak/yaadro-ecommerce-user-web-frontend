@@ -13,6 +13,7 @@ import {
   HomeProductShelves,
   type LiveShelf,
 } from "@/components/home/HomeProductShelves";
+import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { ProductSection } from "@/components/home/ProductSection";
 import { PullToRefresh } from "@/components/navigation/PullToRefresh";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -30,6 +31,7 @@ import {
   HOME_BODY_LAYOUT,
   type HomeBodyLayout,
 } from "@/lib/home-section-order";
+import { pickPriceDropShelf } from "@/lib/offer-dhamaka";
 import { useConnectionChipKind } from "@/lib/use-connection-chip";
 import { useOnlineStatus } from "@/lib/use-online-status";
 import type { SampleProduct } from "@/lib/sample-products";
@@ -57,8 +59,9 @@ function flattenProducts(
 }
 
 /**
- * Home body — each shop’s admin `sort_order` after the pill-driven All strip;
- * fruits/veggies next; category product rails always last before favourites.
+ * Home body — category rail → optional Price Drop card (if shelf exists) →
+ * pill-driven All strip → other admin shelves by sort_order → produce →
+ * category product rails → favourites.
  */
 export function HomePullContent({
   railCategories,
@@ -122,6 +125,21 @@ export function HomePullContent({
     vegetables == null ||
     fruits.length > 0 ||
     vegetables.length > 0;
+
+  /** First-glance under rail; skipped again in HomeAdminShelves. */
+  const priceDropShelf = useMemo(
+    () => pickPriceDropShelf(shelves ?? null),
+    [shelves],
+  );
+
+  const priceDropBlock = priceDropShelf ? (
+    <OfferDhamakaCard
+      className={t.homeBlockGap}
+      shelf={priceDropShelf}
+      href="/deals"
+      priority
+    />
+  ) : null;
 
   const adminBlock =
     shelves && shelves.length > 0 ? (
@@ -210,6 +228,9 @@ export function HomePullContent({
               </div>
             ) : null}
 
+            {/* Price Drop under rail when shelf exists; rail stays clickable. */}
+            {priceDropBlock}
+
             {catalogError ? (
               <div className="mx-auto w-full max-w-lg px-5 pt-6">
                 <div className="rounded-2xl bg-white p-4 ring-1 ring-forest/10 shadow-[0_8px_24px_rgba(47,107,47,0.1)]">
@@ -231,7 +252,7 @@ export function HomePullContent({
               </div>
             ) : null}
 
-            {/* Essentials: category rail (above) + All product strip */}
+            {/* Essentials: category rail (+ Price Drop) above + All product strip */}
             {allStrip}
 
             {essentialsOnly ? (

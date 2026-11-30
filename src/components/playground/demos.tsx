@@ -59,6 +59,7 @@ import { OfflineBannerOptionsDemo } from "@/components/playground/OfflineBannerO
 import { TomatoLoaderDemo } from "@/components/playground/TomatoLoaderDemo";
 import { OfferDhamakaDemo } from "@/components/playground/OfferDhamakaDemo";
 import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
+import { PriceDropFoldPeekDemo } from "@/components/playground/PriceDropFoldPeekDemo";
 import { FestiveThemeLabDemo } from "@/components/playground/FestiveThemeLabDemo";
 import { OfflineStatusBanner } from "@/components/storefront/OfflineStatusBanner";
 import { SAMPLE_FESTIVE_SHELF } from "@/lib/festive-offers";
@@ -909,9 +910,17 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
   "offer-dhamaka": () => (
     <DemoFrame
       surface="bare"
-      note="Price Drop card (not Offer Dhamaka). Live /home when title = PRICE DROP, keeps admin sort_order. Sticky footer; lab CTA → playground See-all; ecom → /deals."
+      note="Price Drop card (not Offer Dhamaka). Live /home when title = PRICE DROP, keeps admin sort_order. Sticky footer; lab CTA → playground See-all; ecom → /deals. Fold peek R&D: /playground/price-drop-fold-peek."
     >
       <OfferDhamakaDemo />
+    </DemoFrame>
+  ),
+  "price-drop-fold-peek": () => (
+    <DemoFrame
+      surface="bare"
+      note="Mirrors live /home: pill rail → optional Price Drop card → ProductSection (All) → admin → Eggs/Dairy rails. Has/No toggle. Live: HomePullContent + pickPriceDropShelf."
+    >
+      <PriceDropFoldPeekDemo />
     </DemoFrame>
   ),
   "offer-dhamaka-page": () => (

@@ -259,8 +259,17 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Live when shop_home_sections title matches PRICE DROP (admin sort_order). Not Offer Dhamaka / buy-X-get-Y.",
-    wiresTo: "/home (PRICE DROP) → See all → /deals",
+      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Live under category rail when title matches PRICE DROP (not admin sort slot). Not Offer Dhamaka / buy-X-get-Y.",
+    wiresTo: "/home (under rail) → See all → /deals",
+  },
+  {
+    slug: "price-drop-fold-peek",
+    title: "Price Drop @ category rail",
+    status: "built",
+    group: "Home",
+    description:
+      "Rail stays clickable → optional Price Drop card under rail → ProductSection (All/aisle) → admin → category rails last. No duplicate. Has/No toggle. Wired live via HomePullContent.",
+    wiresTo: "/home (PRICE DROP under rail) → /deals",
   },
   {
     slug: "offer-dhamaka-page",
@@ -385,7 +394,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Wired /home: pills → All → admin sort_order (PRICE DROP + Daily Diary art cards) → produce → category rails last. Empty/off sections stay hidden.",
+      "Wired /home: pills → Price Drop under rail (if shelf) → All → other admin sort_order → produce → category rails last. Empty/off sections stay hidden.",
     wiresTo: "/home",
   },
   {

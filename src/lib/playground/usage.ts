@@ -396,13 +396,13 @@ import { HomeCategoryProvider } from "@/components/home/HomeCategoryContext";
     `import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 
-// Live /home: isPriceDropSectionTitle → OfferDhamakaCard (admin sort_order)
+// Live /home: HomePullContent after CategoryRail via pickPriceDropShelf
 // See all → /deals. Not Offer Dhamaka / buy-X-get-Y.
 <OfferDhamakaCard shelf={SAMPLE_OFFER_DHAMAKA} href="/deals" />
 `,
     [
       "src/components/home/OfferDhamakaCard.tsx",
-      "src/components/home/HomeAdminShelves.tsx",
+      "src/components/home/HomePullContent.tsx",
       "src/lib/offer-dhamaka.ts",
       "src/components/playground/OfferDhamakaDemo.tsx",
       "public/home/offer-dhamaka.jpg",
@@ -420,6 +420,22 @@ import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
       "src/lib/offer-dhamaka.ts",
       "src/components/storefront/StorefrontChrome.tsx",
       "public/home/offer-dhamaka.jpg",
+    ],
+  ),
+  "price-drop-fold-peek": U(
+    `import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
+import { pickPriceDropShelf } from "@/lib/offer-dhamaka";
+
+// Live /home (HomePullContent): after CategoryRail, before ProductSection
+const shelf = pickPriceDropShelf(shelves);
+{shelf ? <OfferDhamakaCard shelf={shelf} href="/deals" /> : null}
+// HomeAdminShelves skips Price Drop so it is not duplicated`,
+    [
+      "src/components/home/HomePullContent.tsx",
+      "src/components/home/HomeAdminShelves.tsx",
+      "src/components/home/OfferDhamakaCard.tsx",
+      "src/components/playground/PriceDropFoldPeekDemo.tsx",
+      "src/lib/offer-dhamaka.ts",
     ],
   ),
   "product-section": U(

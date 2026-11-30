@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-11-30 — Price Drop pinned under category rail (live)
+
+Live `/home`: `HomePullContent` mounts `OfferDhamakaCard` after `CategoryRail` when `pickPriceDropShelf` matches; `HomeAdminShelves` skips Price Drop so it is not duplicated. Rail stays clickable; All strip follows; See all → `/deals`. Playground `/playground/price-drop-fold-peek` mirrors the same stack.
+
+## 2026-11-30 — Price Drop @ category rail (playground only)
+
+`/playground/price-drop-fold-peek`: live-like stack — clickable `CategoryRail` → optional `OfferDhamakaCard` under rail (Has only, not duplicated lower) → real `ProductSection` (All / aisle) → admin placeholder → `CategoryProductRails` (Eggs/Dairy) last. No → rail + All + bottom rails only. Not on live /home.
+
 ## 2026-11-30 — Price Drop card wired to home (not Offer Dhamaka)
 
 Purple art card (`OfferDhamakaCard` / `offer-dhamaka.jpg`) mounts from `shop_home_sections` only when the title matches **Price Drop**. Keeps that section’s admin `sort_order` via `HomeAdminShelves`. See all → `/deals` (`listHomeShelves` + `pickPriceDropShelf`). Title matcher no longer matches `dhamaka` / “special offers” — Offer Dhamaka (buy-X-get-Y) stays a separate future section. Home prefetches `/deals`. Playground catalog/demos/usage updated (slug still `offer-dhamaka`).

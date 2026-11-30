@@ -2,7 +2,6 @@
 
 import { DailyDairySection } from "@/components/home/DailyDairySection";
 import { FestiveOffersSection } from "@/components/home/FestiveOffersSection";
-import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { HomeProductShelf } from "@/components/home/HomeProductShelf";
 import type { LiveShelf } from "@/components/home/HomeProductShelves";
 import { useTypeScale } from "@/components/ui/TypeScaleContext";
@@ -13,21 +12,20 @@ import { sortHomeShelvesByOrder } from "@/lib/home-section-order";
 
 /**
  * Renders shop admin home sections in `sort_order`.
- * Dairy → art card; Festive → festive band; Price Drop → purple art card;
- * everything else → product shelf. Skips empty product lists.
+ * Dairy → art card; Festive → festive band; everything else → product shelf.
+ * Skips empty product lists.
  *
- * Offer Dhamaka (buy-X-get-Y) is a different section — not matched here.
+ * Price Drop is pinned under the category rail in HomePullContent (not here)
+ * so it is not duplicated. Offer Dhamaka (buy-X-get-Y) is a different section.
  */
 export function HomeAdminShelves({
   shelves,
   dairyBrowseHref = "/dairy",
   festiveSeeAllHref = "/festive",
-  priceDropSeeAllHref = "/deals",
 }: {
   shelves: LiveShelf[];
   dairyBrowseHref?: string;
   festiveSeeAllHref?: string;
-  priceDropSeeAllHref?: string;
 }) {
   const t = useTypeScale();
   const ordered = sortHomeShelvesByOrder(
@@ -44,6 +42,8 @@ export function HomeAdminShelves({
     <>
       {ordered.map((shelf) => {
         if (shelf.products.length === 0) return null;
+        // Shown under CategoryRail in HomePullContent — skip here.
+        if (isPriceDropSectionTitle(shelf.title)) return null;
         if (isDairySectionTitle(shelf.title)) {
           return (
             <DailyDairySection
@@ -62,16 +62,6 @@ export function HomeAdminShelves({
               className={t.homeBlockGap}
               shelf={shelf}
               seeAllHref={festiveSeeAllHref}
-            />
-          );
-        }
-        if (isPriceDropSectionTitle(shelf.title)) {
-          return (
-            <OfferDhamakaCard
-              key={shelf.id}
-              className={t.homeBlockGap}
-              shelf={shelf}
-              href={priceDropSeeAllHref}
             />
           );
         }

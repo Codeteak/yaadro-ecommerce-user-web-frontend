@@ -4,11 +4,12 @@
  *
  * Canonical home body (live + playground `home-section-sort`):
  * 1. Category pill rail
- * 2. ProductSection (All / selected aisle — driven by the pills)
- * 3. Admin sections in sort_order (Daily Dairy art / Festive / product shelves)
- * 4. Fruits & veggies
- * 5. Category product rails (Eggs, Dairy aisles, …) — always last before favourites
- * 6. Favourites + footer
+ * 2. Price Drop art card (only when a Price Drop shelf exists; pinned here, not in admin sort)
+ * 3. ProductSection (All / selected aisle — driven by the pills)
+ * 4. Other admin sections in sort_order (Daily Dairy / Festive / product shelves; Price Drop skipped)
+ * 5. Fruits & veggies
+ * 6. Category product rails (Eggs, Dairy aisles, …) — always last before favourites
+ * 7. Favourites + footer
  *
  * Empty / disabled sections never appear (API already filters is_enabled + products).
  */
