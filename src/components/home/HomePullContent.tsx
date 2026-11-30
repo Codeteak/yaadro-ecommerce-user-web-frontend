@@ -137,6 +137,7 @@ export function HomePullContent({
       className={t.homeBlockGap}
       shelf={priceDropShelf}
       href="/deals"
+      productOverlap="blend"
       priority
     />
   ) : null;

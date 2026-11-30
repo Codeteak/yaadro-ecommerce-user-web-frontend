@@ -1,5 +1,37 @@
 # Implementation Log
 
+## 2026-11-30 — Playground crown-blend only (drop titles/crown)
+
+Removed `titles` / `crown` / `purpleFade`. Playground labs use only `crown-blend` (lighter pull + reduced art fade). Live `/home` stays `blend`.
+
+## 2026-11-30 — Fold-peek Titles mode (Special Offers + Price Drop)
+
+`/playground/price-drop-fold-peek` defaults to `productOverlap="titles"`.
+
+## 2026-11-30 — Price Drop art fade + home-style lab (playground)
+
+Crown / Crown+Blend mask + purple wash the art bottom so produce doesn’t hard-cut. `/playground/price-drop-fold-peek` is a home-style phone with overlap chips; `/playground/price-drop-card` stays card-only compare. Live `/home` still Blend (no art fade).
+
+## 2026-11-30 — Price Drop Crown+Blend overlap (playground only)
+
+`productOverlap="crown-blend"`: titles peek (moderate pull) + Blend-strength purple fade/pad so card tops don’t hard-cut. `/playground/price-drop-card` chips: Crown+Blend / Crown / Blend / Cut. Live stays Blend.
+
+## 2026-11-30 — Price Drop crown title peek (playground only)
+
+`OfferDhamakaCard` `productOverlap="crown"`: light overlap + soft fade so Special Offers / Price Drop art peeks above products before scroll. `/playground/price-drop-card` defaults to Crown; live `/home` stays Blend.
+
+## 2026-11-30 — Price Drop blend overlap on live /home
+
+`OfferDhamakaCard` default `productOverlap` is `blend` (taller purple wash + softer float). Live `HomePullContent` passes `blend`. Playground `/playground/price-drop-card` still toggles Blend vs Cut for compare.
+
+## 2026-11-30 — Price Drop playground slugs (not Offer Dhamaka)
+
+Playground routes renamed to `/playground/price-drop-card` and `/playground/price-drop-page` (legacy `offer-dhamaka*` aliases still resolve). Demo file `PriceDropCardDemo`.
+
+## 2026-11-30 — Price Drop product overlap blend (playground only)
+
+`OfferDhamakaCard` gains `productOverlap`: live default `cut`; playground `blend` = taller purple wash + softer card float so white tops don’t hard-cut the art. `/playground/price-drop-card` toggles Blend vs Cut; live `/home` unchanged.
+
 ## 2026-11-30 — Price Drop pinned under category rail (live)
 
 Live `/home`: `HomePullContent` mounts `OfferDhamakaCard` after `CategoryRail` when `pickPriceDropShelf` matches; `HomeAdminShelves` skips Price Drop so it is not duplicated. Rail stays clickable; All strip follows; See all → `/deals`. Playground `/playground/price-drop-fold-peek` mirrors the same stack.

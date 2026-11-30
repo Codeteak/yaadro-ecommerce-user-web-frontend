@@ -392,23 +392,27 @@ import { HomeCategoryProvider } from "@/components/home/HomeCategoryContext";
 <OfferFlyer />`,
     ["src/components/home/OfferFlyer.tsx"],
   ),
-  "offer-dhamaka": U(
+  "price-drop-card": U(
     `import { OfferDhamakaCard } from "@/components/home/OfferDhamakaCard";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 
-// Live /home: HomePullContent after CategoryRail via pickPriceDropShelf
-// See all → /deals. Not Offer Dhamaka / buy-X-get-Y.
-<OfferDhamakaCard shelf={SAMPLE_OFFER_DHAMAKA} href="/deals" />
+// Live /home: productOverlap="blend"
+// Playground labs: productOverlap="crown-blend"
+<OfferDhamakaCard
+  shelf={SAMPLE_OFFER_DHAMAKA}
+  href="/deals"
+  productOverlap="blend"
+/>
 `,
     [
       "src/components/home/OfferDhamakaCard.tsx",
       "src/components/home/HomePullContent.tsx",
       "src/lib/offer-dhamaka.ts",
-      "src/components/playground/OfferDhamakaDemo.tsx",
+      "src/components/playground/PriceDropCardDemo.tsx",
       "public/home/offer-dhamaka.jpg",
     ],
   ),
-  "offer-dhamaka-page": U(
+  "price-drop-page": U(
     `import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
 import { SAMPLE_OFFER_DHAMAKA } from "@/lib/offer-dhamaka";
 

@@ -254,13 +254,13 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     wiresTo: "/home",
   },
   {
-    slug: "offer-dhamaka",
+    slug: "price-drop-card",
     title: "Price Drop card",
     status: "built",
     group: "Home",
     description:
-      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Live under category rail when title matches PRICE DROP (not admin sort slot). Not Offer Dhamaka / buy-X-get-Y.",
-    wiresTo: "/home (under rail) → See all → /deals",
+      "Purple Price Drop art + sticky product footer + “See all 10+ deals”. Playground uses crown-blend; live /home uses Blend under category rail.",
+    wiresTo: "/home (under rail, blend) → /deals · lab crown-blend",
   },
   {
     slug: "price-drop-fold-peek",
@@ -268,11 +268,11 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     status: "built",
     group: "Home",
     description:
-      "Rail stays clickable → optional Price Drop card under rail → ProductSection (All/aisle) → admin → category rails last. No duplicate. Has/No toggle. Wired live via HomePullContent.",
-    wiresTo: "/home (PRICE DROP under rail) → /deals",
+      "Home-style phone: rail → Price Drop (crown-blend) → All → admin → category rails. Playground only; live pin uses Blend.",
+    wiresTo: "/home (PRICE DROP under rail, blend) → /deals",
   },
   {
-    slug: "offer-dhamaka-page",
+    slug: "price-drop-page",
     title: "Price Drop page",
     status: "built",
     group: "Home",

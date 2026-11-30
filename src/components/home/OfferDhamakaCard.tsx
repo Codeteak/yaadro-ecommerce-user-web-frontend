@@ -18,36 +18,63 @@ import { PRODUCT_CAROUSEL_SLOT } from "@/lib/product-card-layout";
 
 const RAIL_PEEK = 8;
 
+/** Live = `blend`. Playground R&D = `crown-blend`. `cut` = old compare. */
+export type PriceDropProductOverlap = "cut" | "blend" | "crown-blend";
+
 type OfferDhamakaCardProps = {
   className?: string;
   shelf?: OfferDhamakaShelf | null;
   /** Defaults to live `/deals` See-all. */
   href?: string;
   priority?: boolean;
+  /**
+   * `blend` = live /home default.
+   * `crown-blend` = playground only — lighter pull + soft purple fade.
+   * `cut` = older hard card tops (playground compare).
+   */
+  productOverlap?: PriceDropProductOverlap;
 };
 
 /**
  * Price Drop home promo (art asset: offer-dhamaka.jpg).
  *
- * Live: HomePullContent under CategoryRail when a Price Drop shelf exists.
- * See all → /deals. Not rendered again in HomeAdminShelves.
- * Offer Dhamaka (buy-X-get-Y) is a different section — not this card.
- *
- * One purple card: creative (Special Offers / Price Drop stay in the art —
- * no HTML header), then a product band that overlaps the art and sticks as a
- * footer above the bottom nav while the section is in view.
+ * Live: HomePullContent under CategoryRail (`blend`).
+ * Playground labs use `crown-blend`. See all → /deals.
  */
 export function OfferDhamakaCard({
   className,
   shelf = SAMPLE_OFFER_DHAMAKA,
   href = OFFER_DHAMAKA_DEFAULT_HREF,
   priority = false,
+  productOverlap = "blend",
 }: OfferDhamakaCardProps) {
   if (!shelf || shelf.products.length === 0) return null;
 
   const total = shelf.products.length;
   const products = shelf.products.slice(0, RAIL_PEEK);
   const seeAllLabel = offerDhamakaSeeAllLabel(total);
+  const softFloat =
+    productOverlap === "blend" || productOverlap === "crown-blend";
+  const crownBlend = productOverlap === "crown-blend";
+
+  const footerOverlap = crownBlend
+    ? cn(
+        // Playground: lighter pull so Special Offers / Price Drop read clearer.
+        "-mt-10 sm:-mt-12",
+        "bg-gradient-to-b from-transparent from-0% via-[#7b2fd0]/35 via-[28%] to-[#6a24b8] to-100%",
+        "px-3.5 pt-6 pb-5 sm:px-4 sm:pt-7 sm:pb-6",
+      )
+    : productOverlap === "blend"
+      ? cn(
+          "-mt-36 sm:-mt-40",
+          "bg-gradient-to-b from-transparent from-0% via-[#7b2fd0]/80 via-[28%] to-[#6a24b8] to-100%",
+          "px-3.5 pt-14 pb-5 sm:px-4 sm:pt-16 sm:pb-6",
+        )
+      : cn(
+          "-mt-28 sm:-mt-32",
+          "bg-gradient-to-b from-transparent via-[#7b2fd0]/95 to-[#6a24b8]",
+          "px-3.5 pt-2 pb-5 sm:px-4 sm:pb-6",
+        );
 
   return (
     <section
@@ -55,7 +82,6 @@ export function OfferDhamakaCard({
       className={cn("relative w-full bg-paper px-3 py-5 sm:px-4", className)}
     >
       <PrefetchStorefrontRoute href={href} />
-      {/* No overflow-hidden on the outer shell — sticky footer needs a non-clipping ancestor. */}
       <div className="relative mx-auto w-full max-w-lg rounded-[1.75rem] bg-[#7b2fd0] shadow-[0_16px_40px_rgba(80,40,100,0.32)] ring-1 ring-black/[0.08]">
         <div
           className="relative w-full overflow-hidden rounded-t-[1.75rem]"
@@ -69,16 +95,24 @@ export function OfferDhamakaCard({
             fill
             priority={priority}
             sizes="(max-width: 512px) 100vw, 512px"
-            className="object-cover object-top"
+            className={cn(
+              "object-cover object-top",
+              crownBlend &&
+                "[mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_78%,transparent_100%)]",
+            )}
           />
+          {crownBlend ? (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-b from-transparent from-0% via-[#7b2fd0]/30 via-[55%] to-[#7b2fd0] to-100%"
+            />
+          ) : null}
         </div>
 
-        {/* Sticky footer: product rail + CTA stay above BottomNav while art scrolls. */}
         <div
           className={cn(
-            "sticky z-10 -mt-28 space-y-3 rounded-b-[1.75rem]",
-            "bg-gradient-to-b from-transparent via-[#7b2fd0]/95 to-[#6a24b8]",
-            "px-3.5 pt-2 pb-5 sm:-mt-32 sm:px-4 sm:pb-6",
+            "sticky z-10 space-y-3 rounded-b-[1.75rem]",
+            footerOverlap,
             "bottom-[calc(var(--storefront-nav-clearance,5.5rem)+env(safe-area-inset-bottom,0px))]",
           )}
         >
@@ -88,7 +122,10 @@ export function OfferDhamakaCard({
                 key={product.id}
                 className={cn(
                   PRODUCT_CAROUSEL_SLOT,
-                  "shrink-0 rounded-[1.25rem] shadow-[0_12px_28px_rgba(0,0,0,0.28)]",
+                  "shrink-0 rounded-[1.25rem]",
+                  softFloat
+                    ? "shadow-[0_18px_40px_rgba(40,10,70,0.45)] ring-1 ring-white/25"
+                    : "shadow-[0_12px_28px_rgba(0,0,0,0.28)]",
                 )}
               >
                 <ProductCard

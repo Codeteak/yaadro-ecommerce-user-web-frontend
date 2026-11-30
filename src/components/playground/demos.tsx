@@ -57,7 +57,7 @@ import { LoadingPolishDemo } from "@/components/playground/LoadingPolishDemo";
 import { ConnectionChipOptionsDemo } from "@/components/playground/ConnectionChipOptionsDemo";
 import { OfflineBannerOptionsDemo } from "@/components/playground/OfflineBannerOptionsDemo";
 import { TomatoLoaderDemo } from "@/components/playground/TomatoLoaderDemo";
-import { OfferDhamakaDemo } from "@/components/playground/OfferDhamakaDemo";
+import { PriceDropCardDemo } from "@/components/playground/PriceDropCardDemo";
 import { OfferDhamakaPageContent } from "@/components/home/OfferDhamakaPageContent";
 import { PriceDropFoldPeekDemo } from "@/components/playground/PriceDropFoldPeekDemo";
 import { FestiveThemeLabDemo } from "@/components/playground/FestiveThemeLabDemo";
@@ -907,33 +907,36 @@ const BUILT_DEMOS: Record<string, () => ReactNode> = {
       </div>
     </DemoFrame>
   ),
-  "offer-dhamaka": () => (
+  "price-drop-card": () => (
     <DemoFrame
       surface="bare"
-      note="Price Drop card (not Offer Dhamaka). Live /home when title = PRICE DROP, keeps admin sort_order. Sticky footer; lab CTA → playground See-all; ecom → /deals. Fold peek R&D: /playground/price-drop-fold-peek."
+      note="Price Drop card — crown-blend only (playground). Live /home uses Blend. See all → /playground/price-drop-page. Home-style: /playground/price-drop-fold-peek."
     >
-      <OfferDhamakaDemo />
+      <PriceDropCardDemo />
     </DemoFrame>
   ),
+  // Legacy slug aliases → Price Drop labs
+  "offer-dhamaka": () => BUILT_DEMOS["price-drop-card"]!(),
   "price-drop-fold-peek": () => (
     <DemoFrame
       surface="bare"
-      note="Mirrors live /home: pill rail → optional Price Drop card → ProductSection (All) → admin → Eggs/Dairy rails. Has/No toggle. Live: HomePullContent + pickPriceDropShelf."
+      note="Home-style: rail → Price Drop (crown-blend, playground only) → All → admin → Eggs/Dairy. Has/No toggle. Live /home still Blend."
     >
       <PriceDropFoldPeekDemo />
     </DemoFrame>
   ),
-  "offer-dhamaka-page": () => (
+  "price-drop-page": () => (
     <DemoFrame
       surface="bare"
       note="Price Drop See-all (sample). Live /deals = listHomeShelves + pickPriceDropShelf. Sticky purple header + grid."
     >
       <div className="relative max-h-[85vh] overflow-y-auto overscroll-contain rounded-2xl ring-1 ring-black/5">
-        <OfferDhamakaPageContent backHref="/playground/offer-dhamaka" />
+        <OfferDhamakaPageContent backHref="/playground/price-drop-card" />
         <WeightCustomizer />
       </div>
     </DemoFrame>
   ),
+  "offer-dhamaka-page": () => BUILT_DEMOS["price-drop-page"]!(),
   "festive-themes": () => (
     <DemoFrame
       surface="bare"
